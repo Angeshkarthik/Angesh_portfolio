@@ -43,41 +43,41 @@ export function SkillsApp() {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1A1916]/15 pb-3">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1A1916]/15 pb-4">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-widest text-[#857F74]">
+          <div className="font-mono text-xs uppercase tracking-wider text-[#5C564D]">
             Technical Capabilities
           </div>
-          <h3 className="text-lg font-bold text-[#1A1916]">
+          <h3 className="mt-0.5 text-xl font-bold text-[#1A1916]">
             Stack &amp; Engineering Matrix
           </h3>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <div className="flex rounded-lg border border-[#1A1916] bg-[#EDE6D9] p-0.5">
             <button
               type="button"
               onClick={() => setMode('visual')}
-              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer ${
                 mode === 'visual'
                   ? 'bg-[#1A1916] text-[#FBF8F3]'
-                  : 'text-[#57534A] hover:text-[#1A1916]'
+                  : 'text-[#3D3932] hover:text-[#1A1916]'
               }`}
             >
-              <LayoutGrid className="h-3 w-3" />
+              <LayoutGrid className="h-3.5 w-3.5" />
               Visual
             </button>
             <button
               type="button"
               onClick={() => setMode('json')}
-              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer ${
                 mode === 'json'
                   ? 'bg-[#1A1916] text-[#FBF8F3]'
-                  : 'text-[#57534A] hover:text-[#1A1916]'
+                  : 'text-[#3D3932] hover:text-[#1A1916]'
               }`}
             >
-              <Code2 className="h-3 w-3" />
+              <Code2 className="h-3.5 w-3.5" />
               JSON
             </button>
           </div>
@@ -86,16 +86,16 @@ export function SkillsApp() {
             <button
               type="button"
               onClick={handleCopyJson}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#1A1916] bg-[#F4EFE6] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#1A1916] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#1A1916] bg-[#F4EFE6] px-3 py-1.5 font-mono text-xs font-semibold text-[#1A1916] cursor-pointer"
             >
               {copiedJson ? (
                 <>
-                  <Check className="h-3 w-3 text-[#D94826]" />
+                  <Check className="h-3.5 w-3.5 text-[#D94826]" />
                   Copied
                 </>
               ) : (
                 <>
-                  <Copy className="h-3 w-3" />
+                  <Copy className="h-3.5 w-3.5" />
                   Copy
                 </>
               )}
@@ -109,28 +109,28 @@ export function SkillsApp() {
           {PORTFOLIO.skillDomains.map((domain) => (
             <div
               key={domain.id}
-              className="rounded-xl border border-[#1A1916]/25 bg-[#F4EFE6] p-4"
+              className="rounded-xl border border-[#1A1916]/25 bg-[#F4EFE6] p-5"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#D94826]">
-                  {domain.code} · {domain.label}
-                </span>
-              </div>
-              <p className="mt-1 text-xs text-[#57534A]">{domain.headline}</p>
-              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#D94826]">
+                {domain.code} · {domain.label}
+              </span>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-[#3D3932]">
+                {domain.headline}
+              </p>
+              <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 {domain.groups.map((g) => (
                   <div
                     key={g.name}
-                    className="rounded-lg border border-[#1A1916]/15 bg-[#FBF8F3] p-3"
+                    className="rounded-xl border border-[#1A1916]/15 bg-[#FBF8F3] p-4"
                   >
-                    <div className="font-mono text-[10px] font-semibold uppercase text-[#857F74]">
+                    <div className="font-mono text-xs font-semibold uppercase tracking-wide text-[#5C564D]">
                       {g.name}
                     </div>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
+                    <div className="mt-2.5 flex flex-wrap gap-2">
                       {g.items.map((item) => (
                         <span
                           key={item}
-                          className="rounded border border-[#1A1916]/20 bg-[#EDE6D9]/70 px-2 py-0.5 font-mono text-[11px] text-[#1A1916]"
+                          className="rounded-md border border-[#1A1916]/20 bg-[#EDE6D9]/80 px-2.5 py-1 font-mono text-xs font-medium text-[#1A1916]"
                         >
                           {item}
                         </span>
@@ -143,7 +143,7 @@ export function SkillsApp() {
           ))}
         </div>
       ) : (
-        <pre className="overflow-x-auto rounded-xl border-[1.5px] border-[#1A1916] bg-[#1A1916] p-4 font-mono text-xs leading-relaxed text-[#FBF8F3]">
+        <pre className="overflow-x-auto rounded-xl border-[1.5px] border-[#1A1916] bg-[#1A1916] p-5 font-mono text-xs sm:text-[13px] leading-relaxed text-[#FBF8F3]">
           <code>{rawJson}</code>
         </pre>
       )}
