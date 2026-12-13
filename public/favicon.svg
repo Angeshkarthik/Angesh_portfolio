@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Tactile offset shadow -->
+  <rect x="8" y="8" width="50" height="50" rx="12" fill="#1A1916" />
+  <!-- Vermilion badge with charcoal border -->
+  <rect x="4" y="4" width="50" height="50" rx="12" fill="#D94826" stroke="#1A1916" stroke-width="3.5" />
+  <!-- Monospace AK initials -->
+  <text
+    x="29"
+    y="37"
+    text-anchor="middle"
+    fill="#FBF8F3"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    font-size="22"
+    font-weight="700"
+    letter-spacing="-1"
+  >
+    AK
+  </text>
+</svg>
