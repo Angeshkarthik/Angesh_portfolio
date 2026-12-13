@@ -11,6 +11,7 @@ import {
 import { Dock } from './components/Dock';
 import { MenuBar } from './components/MenuBar';
 import { AppId, OSWindow, WindowState } from './components/OSWindow';
+import { Preloader } from './components/Preloader';
 import { RecruiterModal } from './components/RecruiterModal';
 import { ContactApp } from './components/apps/ContactApp';
 import { CredentialsApp } from './components/apps/CredentialsApp';
@@ -117,6 +118,7 @@ export function App() {
   const topZRef = useRef(20);
   const [recruiterOpen, setRecruiterOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [loadingScreen, setLoadingScreen] = useState(true);
 
   const handleCopyEmail = useCallback(() => {
     navigator.clipboard?.writeText(PORTFOLIO.profile.email);
@@ -333,6 +335,8 @@ export function App() {
         onClose={() => setRecruiterOpen(false)}
         onCopyEmail={handleCopyEmail}
       />
+
+      {loadingScreen && <Preloader onFinish={() => setLoadingScreen(false)} />}
     </div>
   );
 }
