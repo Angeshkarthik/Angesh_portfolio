@@ -196,7 +196,7 @@ export function ProjectsApp() {
       </aside>
 
       {/* Right Inspector */}
-      <div className="space-y-4 md:col-span-8">
+      <div className="min-w-0 space-y-4 md:col-span-8">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#D94826]">

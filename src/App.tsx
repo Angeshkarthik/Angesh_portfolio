@@ -114,7 +114,9 @@ const DESKTOP_ICONS: {
 
 export function App() {
   const [windows, setWindows] = useState<Record<AppId, WindowState>>(createInitialWindows);
-  const [activeId, setActiveId] = useState<AppId>('projects');
+  const [activeId, setActiveId] = useState<AppId>(() =>
+    typeof window !== 'undefined' && window.innerWidth < 1024 ? 'overview' : 'projects'
+  );
   const topZRef = useRef(20);
   const [recruiterOpen, setRecruiterOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -140,6 +142,9 @@ export function App() {
         },
       }));
       setActiveId(id);
+      if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     },
     []
   );
@@ -174,7 +179,9 @@ export function App() {
 
   const resetLayout = useCallback(() => {
     setWindows(createInitialWindows());
-    setActiveId('projects');
+    setActiveId(
+      typeof window !== 'undefined' && window.innerWidth < 1024 ? 'overview' : 'projects'
+    );
     topZRef.current = 20;
   }, []);
 
@@ -183,7 +190,7 @@ export function App() {
     : 'Desktop';
 
   return (
-    <div className="relative min-h-screen bg-paper-dots text-[#1A1916] lg:h-screen lg:overflow-hidden">
+    <div className="relative min-h-screen overflow-x-hidden bg-paper-dots text-[#1A1916] lg:h-screen lg:overflow-hidden">
       <div className="pointer-events-none fixed inset-0 bg-paper-wash" />
 
       <MenuBar
@@ -193,7 +200,7 @@ export function App() {
       />
 
       {/* Desktop Canvas */}
-      <main className="relative z-10 mx-auto flex min-h-[calc(100vh-44px)] flex-col gap-5 px-3 pt-4 pb-24 lg:block lg:h-[calc(100vh-44px)] lg:max-w-none lg:px-0 lg:py-0">
+      <main className="relative z-10 mx-auto flex min-h-[calc(100vh-44px)] w-full max-w-2xl flex-col gap-3.5 px-3 pt-3 pb-24 lg:block lg:h-[calc(100vh-44px)] lg:max-w-none lg:px-0 lg:py-0">
         {/* Desktop Shortcut Rail (lg+) */}
         <aside className="hidden lg:flex fixed left-3 top-16 z-10 flex-col gap-3">
           {DESKTOP_ICONS.map((item) => {
@@ -230,16 +237,16 @@ export function App() {
         </aside>
 
         {/* Mobile Quick App Launcher */}
-        <div className="flex flex-wrap gap-2 lg:hidden">
+        <div className="flex gap-1.5 overflow-x-auto pb-1 lg:hidden">
           {DESKTOP_ICONS.map((item) => {
-            const isOpen = windows[item.id].isOpen;
+            const isSelected = activeId === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => focusWindow(item.id)}
-                className={`rounded-lg border border-[#1A1916] px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer ${
-                  isOpen
+                className={`shrink-0 rounded-lg border border-[#1A1916] px-3 py-1.5 font-mono text-xs font-semibold cursor-pointer ${
+                  isSelected
                     ? 'bg-[#1A1916] text-[#FBF8F3]'
                     : 'bg-[#FBF8F3] text-[#1A1916]'
                 }`}

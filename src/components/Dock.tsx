@@ -30,10 +30,10 @@ const DOCK_ITEMS: {
 
 export function Dock({ windows, activeId, onOpenApp, onResetLayout }: DockProps) {
   return (
-    <div className="no-print fixed bottom-3 left-1/2 z-40 -translate-x-1/2 px-2">
+    <div className="no-print fixed bottom-3 left-1/2 z-40 w-max max-w-[calc(100vw-16px)] -translate-x-1/2 px-1">
       <nav
         aria-label="Desktop Dock"
-        className="flex items-center gap-1.5 sm:gap-2 rounded-2xl border-[1.5px] border-[#1A1916] bg-[#FBF8F3]/95 px-2.5 py-2 shadow-[5px_5px_0px_#1A1916] backdrop-blur-md"
+        className="flex items-center gap-1.5 sm:gap-2 rounded-2xl border-[1.5px] border-[#1A1916] bg-[#FBF8F3]/95 px-2 sm:px-2.5 py-1.5 sm:py-2 shadow-[4px_4px_0px_#1A1916] sm:shadow-[5px_5px_0px_#1A1916] backdrop-blur-md"
       >
         {DOCK_ITEMS.map((item) => {
           const Icon = item.icon;

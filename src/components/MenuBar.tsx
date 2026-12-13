@@ -78,23 +78,25 @@ export function MenuBar({
       </div>
 
       {/* Right: Actions & Clock */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5 sm:gap-2">
         <button
           type="button"
           onClick={onOpenRecruiterBrief}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[#1A1916] bg-[#D94826] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#FBF8F3] transition hover:opacity-90 cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-md border border-[#1A1916] bg-[#D94826] px-2 sm:px-2.5 py-1 font-mono text-[11px] font-semibold text-[#FBF8F3] transition hover:opacity-90 cursor-pointer"
         >
-          <Sparkles className="h-3 w-3" />
-          <span>Recruiter One-Pager</span>
+          <Sparkles className="h-3 w-3 shrink-0" />
+          <span className="sm:hidden">Brief</span>
+          <span className="hidden sm:inline">Recruiter One-Pager</span>
         </button>
 
         <a
           href={PORTFOLIO.profile.resumeUrl}
           download="Angesh_Karthik_S_Resume.pdf"
-          className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-[#1A1916] bg-[#F4EFE6] px-2.5 py-1 font-mono text-[11px] font-medium text-[#1A1916] transition hover:bg-[#EDE6D9]"
+          className="inline-flex items-center gap-1.5 rounded-md border border-[#1A1916] bg-[#F4EFE6] px-2 sm:px-2.5 py-1 font-mono text-[11px] font-medium text-[#1A1916] transition hover:bg-[#EDE6D9]"
         >
-          <FileText className="h-3 w-3 text-[#1E4ED8]" />
-          <span>Download Resume</span>
+          <FileText className="h-3 w-3 shrink-0 text-[#1E4ED8]" />
+          <span className="sm:hidden">CV</span>
+          <span className="hidden sm:inline">Download Resume</span>
         </a>
 
         <span className="hidden lg:inline font-mono text-[11px] text-[#57534A] pl-1">

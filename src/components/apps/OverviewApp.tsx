@@ -130,17 +130,17 @@ export function OverviewApp({
         <button
           type="button"
           onClick={onCopyEmail}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#1A1916]/30 bg-[#FBF8F3] px-3 py-2 font-mono text-xs text-[#57534A] hover:border-[#1A1916] hover:text-[#1A1916] cursor-pointer"
+          className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-[#1A1916]/30 bg-[#FBF8F3] px-3 py-2 font-mono text-xs text-[#57534A] hover:border-[#1A1916] hover:text-[#1A1916] cursor-pointer"
         >
           {copied ? (
             <>
-              <Check className="h-3.5 w-3.5 text-[#D94826]" />
-              <span className="text-[#D94826]">Copied Email</span>
+              <Check className="h-3.5 w-3.5 shrink-0 text-[#D94826]" />
+              <span className="truncate text-[#D94826]">Copied Email</span>
             </>
           ) : (
             <>
-              <Copy className="h-3.5 w-3.5" />
-              <span>{profile.email}</span>
+              <Copy className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{profile.email}</span>
             </>
           )}
         </button>
