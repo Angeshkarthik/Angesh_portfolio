@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper-bg: #F4EFE6;
+    --paper-surface: #FBF8F3;
+    --paper-muted: #EDE6D9;
+    --ink-charcoal: #1A1916;
+    --ink-slate: #57534A;
+    --ink-faint: #857F74;
+    --accent-vermilion: #D94826;
+    --accent-cobalt: #1E4ED8;
+  }
+
+  html {
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    background-color: var(--paper-bg);
+    color: var(--ink-charcoal);
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .font-serif-display {
+    font-family: 'Instrument Serif', Georgia, serif;
+  }
+}
+
+/* Warm engineering dot-grid canvas */
+.bg-paper-dots {
+  background-color: #F4EFE6;
+  background-image:
+    radial-gradient(circle, rgba(26, 25, 22, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle warm studio wash */
+.bg-paper-wash {
+  background:
+    radial-gradient(750px circle at 85% 15%, rgba(217, 72, 38, 0.08), transparent 60%),
+    radial-gradient(700px circle at 10% 85%, rgba(30, 78, 216, 0.07), transparent 60%);
+}
+
+/* Tactile OS Window styles */
+.os-window {
+  background-color: #FBF8F3;
+  border: 1.5px solid #1A1916;
+  box-shadow: 4px 4px 0px rgba(26, 25, 22, 0.18);
+  transition: box-shadow 0.2s ease;
+}
+
+.os-window-active {
+  background-color: #FBF8F3;
+  border: 1.5px solid #1A1916;
+  box-shadow: 7px 7px 0px #1A1916;
+}
+
+.os-pill-btn {
+  border: 1.5px solid #1A1916;
+  box-shadow: 2px 2px 0px #1A1916;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.os-pill-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #1A1916;
+}
+
+.os-pill-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #1A1916;
+}
+
+/* Custom warm scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EDE6D9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C4BBA9;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #857F74;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
